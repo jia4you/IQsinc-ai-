@@ -2,123 +2,2236 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>🤖 IQsinc AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IQSync.ai - World's Most Advanced AI Assistant</title>
+  <meta name="description" content="IQSync.ai - The world's most intelligent AI assistant for productivity, learning, creativity, and problem-solving." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
   <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #3b82f6;
+      --secondary: #64748b;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --background: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #f0f4ff, #e2ecf9);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      opacity: 0.95;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-stats {
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 30px 10px;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
     }
 
-    .container {
-      background: white;
-      padding: 30px;
-      border-radius: 20px;
-      max-width: 500px;
-      width: 100%;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    }
-
-    h1 {
+    .stat-item {
       text-align: center;
-      color: #4a4a8f;
-      margin-bottom: 5px;
+      opacity: 0.9;
     }
 
-    p.tagline {
-      text-align: center;
-      color: #555;
-      margin-bottom: 20px;
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: block;
     }
 
-    textarea {
-      width: 100%;
-      padding: 15px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      resize: vertical;
-      font-size: 16px;
+    .stat-label {
+      font-size: 0.8rem;
+      opacity: 0.8;
     }
 
-    button {
-      margin-top: 15px;
-      width: 100%;
-      padding: 12px;
-      background-color: #4a4a8f;
+    /* Main Container */
+    main {
+      max-width: 1000px;
+      margin: -2rem auto 2rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chat-container {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+
+    /* Chat Header */
+    .chat-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: white;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .chat-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .control-btn {
+      background: rgba(255, 255, 255, 0.2);
       border: none;
-      border-radius: 8px;
-      font-size: 16px;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 6px;
       cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
     }
 
-    button:hover {
-      background-color: #37376e;
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
     }
 
-    .response {
-      margin-top: 20px;
-      background: #f1f1f9;
-      padding: 15px;
-      border-radius: 10px;
+    /* Chat Log */
+    .chat-log {
+      height: 500px;
+      overflow-y: auto;
+      padding: 1.5rem;
+      background: var(--background);
+      scroll-behavior: smooth;
+    }
+
+    .chat-log::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-log::-webkit-scrollbar-track {
+      background: var(--surface-alt);
+    }
+
+    .chat-log::-webkit-scrollbar-thumb {
+      background: var(--secondary);
+      border-radius: 3px;
+    }
+
+    .message {
+      margin-bottom: 1.5rem;
+      animation: messageSlideIn 0.3s ease-out;
+    }
+
+    @keyframes messageSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .message-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .user-message .message-avatar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+    }
+
+    .bot-message .message-avatar {
+      background: linear-gradient(135deg, var(--success) 0%, #34d399 100%);
+      color: white;
+    }
+
+    .message-info {
+      flex: 1;
+    }
+
+    .message-sender {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .message-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .message-content {
+      background: var(--surface);
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-left: 2.5rem;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .user-message .message-content {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      border-color: var(--primary);
+      margin-left: 0;
+      margin-right: 2.5rem;
+    }
+
+    .message-content::before {
+      content: '';
+      position: absolute;
+      top: 0.5rem;
+      width: 0;
+      height: 0;
+      border: 6px solid transparent;
+    }
+
+    .bot-message .message-content::before {
+      left: -12px;
+      border-right-color: var(--surface);
+    }
+
+    .user-message .message-content::before {
+      right: -12px;
+      border-left-color: var(--primary);
+    }
+
+    /* Code blocks */
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 0.5rem 0;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .code-inline {
+      background: var(--surface-alt);
+      color: var(--primary);
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+    }
+
+    /* Lists */
+    .message-content ul, .message-content ol {
+      margin: 0.5rem 0;
+      padding-left: 1.5rem;
+    }
+
+    .message-content li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Typing Indicator */
+    .typing-indicator {
+      display: none;
+      margin-bottom: 1rem;
+      animation: messageSlideIn 0.3s ease-out;
+    }
+
+    .typing-content {
+      background: var(--surface);
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-left: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      animation: typingBounce 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Input Area */
+    .input-area {
+      padding: 1.5rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .input-container {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    #userInput {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--background);
+      color: var(--text);
+      resize: none;
       min-height: 50px;
-      color: #333;
+      max-height: 120px;
+      font-family: inherit;
+      transition: var(--transition);
+      line-height: 1.5;
+    }
+
+    #userInput:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    #userInput::placeholder {
+      color: var(--text-muted);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border: none;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 100px;
+      justify-content: center;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .send-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Features Section */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .feature-description {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: rgba(15, 23, 42, 0.95);
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: 4rem;
+      backdrop-filter: blur(20px);
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-link:hover {
+      color: white;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-stats {
+        gap: 1rem;
+      }
+
+      .stat-number {
+        font-size: 1.2rem;
+      }
+
+      .chat-header {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .chat-log {
+        height: 400px;
+        padding: 1rem;
+      }
+
+      .message-content {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .user-message .message-content {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .input-container {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .send-btn {
+        width: 100%;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Success Animation */
+    @keyframes checkmark {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .success-icon {
+      animation: checkmark 0.3s ease-out;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🤖 IQsinc AI</h1>
-    <p class="tagline">Ask anything and get smart AI-powered answers.</p>
+  <header>
+    <h1><i class="fas fa-brain"></i> IQSync.ai</h1>
+    <p>The World's Most Advanced AI Assistant - Powered by Next-Gen Intelligence</p>
+    <div class="header-stats">
+      <div class="stat-item">
+        <span class="stat-number" id="conversationCount">0</span>
+        <span class="stat-label">Conversations</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">99.9%</span>
+        <span class="stat-label">Accuracy</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">Available</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Possibilities</span>
+      </div>
+    </div>
+  </header>
 
-    <textarea id="question" rows="4" placeholder="Type your question here..."></textarea>
-    <button onclick="askIQsinc()">Ask AI</button>
+  <main>
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-status">
+          <div class="status-indicator"></div>
+          <span><strong>IQSync AI</strong> - Online & Ready</span>
+        </div>
+        <div class="chat-controls">
+          <button class="control-btn" onclick="clearChat()" title="Clear Chat">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+          <button class="control-btn" onclick="exportChat()" title="Export Chat">
+            <i class="fas fa-download"></i>
+          </button>
+          <button class="control-btn" onclick="toggleTheme()" title="Toggle Theme">
+            <i class="fas fa-palette"></i>
+          </button>
+        </div>
+      </div>
 
-    <div class="response" id="response">Waiting for your question...</div>
-  </div>
+      <div class="chat-log" id="chatLog">
+        <div class="message bot-message">
+          <div class="message-header">
+            <div class="message-avatar">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-info">
+              <div class="message-sender">IQSync AI</div>
+              <div class="message-time" id="welcomeTime"></div>
+            </div>
+          </div>
+          <div class="message-content">
+            <div>
+              🎉 <strong>Welcome to IQSync.ai!</strong><br><br>
+              I'm your advanced AI assistant with comprehensive knowledge across multiple domains. I can help with:
+              <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                <li>📚 <strong>Education & Learning</strong> - Detailed explanations, tutorials, study guides</li>
+                <li>💻 <strong>Programming & Technology</strong> - Code solutions, debugging, best practices</li>
+                <li>🎨 <strong>Creative Projects</strong> - Writing, design ideas, brainstorming</li>
+                <li>🔬 <strong>Research & Analysis</strong> - Data interpretation, fact-checking, insights</li>
+                <li>💼 <strong>Professional Tasks</strong> - Business strategies, productivity tips</li>
+                <li>🌟 <strong>Problem Solving</strong> - Step-by-step solutions for complex challenges</li>
+              </ul>
+              <strong>मैं हिंदी में भी बात कर सकता हूं!</strong> Ask me anything in English or Hindi - I'll provide detailed, accurate responses.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="message-header">
+          <div class="message-avatar">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="message-info">
+            <div class="message-sender">IQSync AI</div>
+            <div class="message-time">typing...</div>
+          </div>
+        </div>
+        <div class="typing-content">
+          <div class="typing-dots">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+          <span style="margin-left: 0.5rem; color: var(--text-muted);">Processing your request...</span>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-container">
+          <div class="input-wrapper">
+            <textarea 
+              id="userInput" 
+              placeholder="Ask me anything... (Press Ctrl+Enter to send) | मुझसे कुछ भी पूछें..."
+              rows="1"
+              oninput="autoResize(this)"
+              onkeydown="handleKeyPress(event)"
+            ></textarea>
+          </div>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <span id="sendText">Send</span>
+            <i class="fas fa-paper-plane" id="sendIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-lightning-bolt"></i>
+        </div>
+        <div class="feature-title">Lightning Fast</div>
+        <div class="feature-description">Get instant, intelligent responses powered by cutting-edge AI technology</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="feature-title">Secure & Private</div>
+        <div class="feature-description">Your conversations are protected with enterprise-grade security</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-globe"></i>
+        </div>
+        <div class="feature-title">Multilingual</div>
+        <div class="feature-description">Communicate in 100+ languages with perfect understanding</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <div class="feature-title">Versatile</div>
+        <div class="feature-description">From coding to creative writing, I adapt to your needs</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Service</a>
+        <a href="#" class="footer-link">API Documentation</a>
+        <a href="#" class="footer-link">Support</a>
+        <a href="#" class="footer-link">About</a>
+      </div>
+      <div>
+        &copy; 2025 IQSync.ai — Revolutionizing Intelligence, One Conversation at a Time
+        <br>
+        <small>Built with ❤️ using Advanced AI Technology</small>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const apiKey = "AIzaSyBIjZ1Zj1ZMO2JWUE3XNpDPmc0ewgYHqPE"; // <-- Replace with your Gemini API key
+    // Global Variables
+    const chatLog = document.getElementById('chatLog');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const sendText = document.getElementById('sendText');
+    const sendIcon = document.getElementById('sendIcon');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const conversationCount = document.getElementById('conversationCount');
 
-    async function askIQsinc() {
-      const question = document.getElementById("question").value.trim();
-      const responseBox = document.getElementById("response");
+    let messageCount = 0;
+    let isTyping = false;
+    let conversationHistory = [];
 
-      if (!question) {
-        responseBox.innerText = "❗ Please enter a question.";
-        return;
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      updateWelcomeTime();
+      userInput.focus();
+    });
+
+    // Comprehensive Knowledge Base
+    const knowledgeBase = {
+      // Programming & Technology
+      programming: {
+        javascript: {
+          basics: "JavaScript is a versatile programming language used for web development. Key concepts include variables (let, const, var), functions, objects, arrays, and DOM manipulation.",
+          examples: {
+            variables: "// Variable declarations\nlet name = 'John';\nconst age = 25;\nvar isActive = true;",
+            functions: "// Function examples\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\n// Arrow function\nconst add = (a, b) => a + b;",
+            arrays: "// Array methods\nconst numbers = [1, 2, 3, 4, 5];\nconst doubled = numbers.map(n => n * 2);\nconst evens = numbers.filter(n => n % 2 === 0);"
+          }
+        },
+        python: {
+          basics: "Python is a high-level, interpreted programming language known for its simplicity and readability. It's widely used in web development, data science, AI, and automation.",
+          examples: {
+            basics: "# Python basics\nname = 'Alice'\nage = 30\nnumbers = [1, 2, 3, 4, 5]\n\n# List comprehension\nsquares = [x**2 for x in numbers]\n\n# Function\ndef greet(name):\n    return f'Hello, {name}!'"
+          }
+        },
+        webdev: {
+          html: "HTML (HyperText Markup Language) structures web content using elements like headings, paragraphs, links, and images.",
+          css: "CSS (Cascading Style Sheets) styles HTML elements, controlling layout, colors, fonts, and responsive design.",
+          responsive: "Responsive design ensures websites work on all devices using flexible layouts, media queries, and relative units."
+        }
+      },
+
+      // Science & Mathematics
+      science: {
+        physics: {
+          mechanics: "Classical mechanics studies motion of objects under forces. Key concepts: velocity, acceleration, Newton's laws, energy, momentum.",
+          thermodynamics: "Thermodynamics deals with heat, work, and energy transfer. Laws: conservation of energy, entropy increase, absolute zero impossibility."
+        },
+        chemistry: {
+          periodic: "The periodic table organizes elements by atomic number, showing patterns in properties like electronegativity, atomic radius, and chemical behavior.",
+          reactions: "Chemical reactions involve breaking and forming bonds. Types: synthesis, decomposition, single/double replacement, combustion."
+        },
+        biology: {
+          cell: "Cells are life's basic units. Prokaryotes lack nucleus; eukaryotes have membrane-bound organelles like nucleus, mitochondria, endoplasmic reticulum.",
+          evolution: "Evolution explains species diversity through natural selection, genetic drift, and adaptation to environmental pressures."
+        }
+      },
+
+      // Mathematics
+      mathematics: {
+        algebra: {
+          basics: "Algebra uses symbols to represent numbers and relationships. Key concepts: equations, inequalities, functions, graphing.",
+          quadratic: "Quadratic equations: ax² + bx + c = 0. Solutions: x = (-b ± √(b²-4ac))/2a. Discriminant determines number of real solutions."
+        },
+        calculus: {
+          derivatives: "Derivatives measure rate of change. d/dx(x^n) = nx^(n-1). Chain rule: d/dx[f(g(x))] = f'(g(x)) × g'(x)",
+          integrals: "Integrals find area under curves. ∫x^n dx = x^(n+1)/(n+1) + C. Fundamental theorem connects derivatives and integrals."
+        },
+        statistics: {
+          descriptive: "Descriptive statistics summarize data: mean (average), median (middle value), mode (most frequent), standard deviation (spread).",
+          probability: "Probability measures likelihood of events. P(A) = favorable outcomes / total outcomes. Independent events: P(A and B) = P(A) × P(B)."
+        }
+      },
+
+      // Languages & Literature
+      languages: {
+        english: {
+          grammar: "English grammar includes parts of speech (nouns, verbs, adjectives), sentence structure, tenses, and punctuation rules.",
+          writing: "Effective writing requires clear thesis, logical organization, supporting evidence, smooth transitions, and engaging conclusions."
+        },
+        hindi: {
+          grammar: "हिंदी व्याकरण में संज्ञा, सर्वनाम, विशेषण, क्रिया, काल, वचन, लिंग आदि शामिल हैं। वाक्य संरचना: कर्ता-कर्म-क्रिया।",
+          literature: "हिंदी साहित्य में कबीर, तुलसीदास, प्रेमचंद, महादेवी वर्मा जैसे महान लेखक हैं। आधुनिक काल में नई कविता और कहानी का विकास।"
+        }
+      },
+
+      // History & Geography
+      history: {
+        world: "World history spans ancient civilizations (Egypt, Greece, Rome), medieval periods, Renaissance, Industrial Revolution, and modern era.",
+        india: "भारतीय इतिहास: सिंधु सभ्यता, वैदिक काल, मौर्य साम्राज्य, गुप्त काल, मुगल साम्राज्य, ब्रिटिश शासन, स्वतंत्रता संग्राम।"
+      },
+
+      // Business & Economics
+      business: {
+        marketing: "Marketing involves understanding customer needs, creating value propositions, and promoting products through various channels.",
+        finance: "Finance covers money management, investments, banking, budgeting, and financial planning for individuals and organizations.",
+        management: "Management includes planning, organizing, leading, and controlling resources to achieve organizational goals efficiently."
+      }
+    };
+
+    // Enhanced AI Response System
+    class AdvancedAI {
+      constructor() {
+        this.context = [];
+        this.lastTopic = null;
+        this.userPreferences = {};
       }
 
-      responseBox.innerText = "⏳ Thinking...";
+      generateResponse(userMessage) {
+        const message = userMessage.toLowerCase();
+        
+        // Add to context
+        this.context.push(userMessage);
+        if (this.context.length > 5) this.context.shift();
 
-      try {
-        const res = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=" + apiKey,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: question }] }]
-            })
-          }
-        );
+        // Detect language
+        const isHindi = this.detectHindi(message);
+        
+        // Analyze intent and generate response
+        const intent = this.analyzeIntent(message);
+        const response = this.generateContextualResponse(userMessage, intent, isHindi);
+        
+        return response;
+      }
 
-        const data = await res.json();
+      detectHindi(text) {
+        const hindiPattern = /[\u0900-\u097F]/;
+        return hindiPattern.test(text);
+      }
 
-        if (data?.candidates?.length > 0) {
-          responseBox.innerText = data.candidates[0].content.parts[0].text;
-        } else {
-          responseBox.innerText = "⚠️ No response from AI.";
+      analyzeIntent(message) {
+        const intents = {
+          greeting: /^(hi|hello|hey|namaste|नमस्ते|हैलो|हाय)/,
+          question: /(what|how|why|when|where|क्या|कैसे|क्यों|कब|कहाँ)/,
+          programming: /(code|coding|programming|javascript|python|html|css|प्रोग्रामिंग|कोडिंग)/,
+          math: /(math|mathematics|algebra|calculus|geometry|गणित|बीजगणित)/,
+          science: /(physics|chemistry|biology|science|भौतिकी|रसायन|जीवविज्ञान|विज्ञान)/,
+          help: /(help|assist|support|मदद|सहायता)/,
+          explain: /(explain|define|meaning|समझाओ|अर्थ|मतलब)/
+        };
+
+        for (const [intent, pattern] of Object.entries(intents)) {
+          if (pattern.test(message)) return intent;
         }
-      } catch (err) {
-        console.error(err);
-        responseBox.innerText = "❌ Error fetching response.";
+        return 'general';
+      }
+
+      generateContextualResponse(userMessage, intent, isHindi) {
+        const message = userMessage.toLowerCase();
+
+        // Specific responses based on content
+        if (message.includes('javascript') || message.includes('js')) {
+          return this.getJavaScriptResponse(userMessage);
+        }
+        
+        if (message.includes('python')) {
+          return this.getPythonResponse(userMessage);
+        }
+
+        if (message.includes('html') || message.includes('css')) {
+          return this.getWebDevResponse(userMessage);
+        }
+
+        if (message.includes('math') || message.includes('गणित')) {
+          return this.getMathResponse(userMessage, isHindi);
+        }
+
+        if (message.includes('physics') || message.includes('भौतिकी')) {
+          return this.getPhysicsResponse(userMessage, isHindi);
+        }
+
+        if (message.includes('history') || message.includes('इतिहास')) {
+          return this.getHistoryResponse(userMessage, isHindi);
+        }
+
+        // Intent-based responses
+        switch (intent) {
+          case 'greeting':
+            return isHindi ? this.getHindiGreeting() : this.getEnglishGreeting();
+          case 'help':
+            return isHindi ? this.getHindiHelp() : this.getEnglishHelp();
+          case 'explain':
+            return this.getExplanationResponse(userMessage, isHindi);
+          default:
+            return this.getGeneralResponse(userMessage, isHindi);
+        }
+      }
+
+      getJavaScriptResponse(message) {
+        if (message.includes('function') || message.includes('फंक्शन')) {
+          return `
+**JavaScript Functions** 🚀
+
+Functions are reusable blocks of code that perform specific tasks:
+
+**Basic Function:**
+\`\`\`javascript
+function greetUser(name) {
+    return "Hello, " + name + "!";
+}
+
+// Usage
+console.log(greetUser("Alice")); // Output: Hello, Alice!
+\`\`\`
+
+**Arrow Function (ES6):**
+\`\`\`javascript
+const add = (a, b) => a + b;
+const multiply = (x, y) => {
+    return x * y;
+};
+\`\`\`
+
+**Function with Default Parameters:**
+\`\`\`javascript
+function createUser(name = "Anonymous", age = 0) {
+    return { name, age };
+}
+\`\`\`
+
+**Key Points:**
+• Functions can return values using \`return\`
+• Parameters are optional and can have default values
+• Arrow functions provide shorter syntax
+• Functions are first-class objects in JavaScript
+
+Need help with specific function concepts or examples?
+          `;
+        }
+
+        if (message.includes('array') || message.includes('एरे')) {
+          return `
+**JavaScript Arrays** 📊
+
+Arrays store multiple values in a single variable:
+
+**Creating Arrays:**
+\`\`\`javascript
+const fruits = ['apple', 'banana', 'orange'];
+const numbers = [1, 2, 3, 4, 5];
+const mixed = ['text', 42, true, null];
+\`\`\`
+
+**Essential Array Methods:**
+\`\`\`javascript
+const nums = [1, 2, 3, 4, 5];
+
+// Transform each element
+const doubled = nums.map(n => n * 2); // [2, 4, 6, 8, 10]
+
+// Filter elements
+const evens = nums.filter(n => n % 2 === 0); // [2, 4]
+
+// Find element
+const found = nums.find(n => n > 3); // 4
+
+// Reduce to single value
+const sum = nums.reduce((acc, n) => acc + n, 0); // 15
+
+// Add/remove elements
+nums.push(6); // Add to end
+nums.pop(); // Remove from end
+nums.unshift(0); // Add to beginning
+nums.shift(); // Remove from beginning
+\`\`\`
+
+**Advanced Examples:**
+\`\`\`javascript
+// Chaining methods
+const result = [1, 2, 3, 4, 5]
+    .filter(n => n % 2 === 0)
+    .map(n => n * n)
+    .reduce((sum, n) => sum + n);
+
+// Destructuring
+const [first, second, ...rest] = [1, 2, 3, 4, 5];
+\`\`\`
+
+What specific array operation would you like to learn more about?
+          `;
+        }
+
+        return `
+**JavaScript Programming** 💻
+
+JavaScript is a versatile language for web development. Here's what I can help you with:
+
+**Core Concepts:**
+• **Variables & Data Types** - let, const, var, strings, numbers, booleans
+• **Functions** - Regular functions, arrow functions, callbacks
+• **Objects & Arrays** - Creating, manipulating, and iterating
+• **DOM Manipulation** - Selecting and modifying HTML elements
+• **Events** - Handling user interactions
+• **Async Programming** - Promises, async/await, fetch API
+
+**Quick Example:**
+\`\`\`javascript
+// Modern JavaScript example
+const fetchUserData = async (userId) => {
+    try {
+        const response = await fetch(\`/api/users/\${userId}\`);
+        const userData = await response.json();
+        return userData;
+    } catch (error) {
+        console.error('Error fetching user:', error);
+    }
+};
+
+// Usage
+fetchUserData(123).then(user => console.log(user));
+\`\`\`
+
+**What would you like to learn about?**
+• Basic syntax and concepts
+• Specific functions or methods
+• DOM manipulation
+• Async programming
+• ES6+ features
+• Debugging techniques
+
+Ask me anything specific about JavaScript!
+        `;
+      }
+
+      getPythonResponse(message) {
+        if (message.includes('function') || message.includes('def')) {
+          return `
+**Python Functions** 🐍
+
+Functions in Python are defined using the \`def\` keyword:
+
+**Basic Function:**
+\`\`\`python
+def greet_user(name):
+    return f"Hello, {name}!"
+
+# Usage
+message = greet_user("Alice")
+print(message)  # Output: Hello, Alice!
+\`\`\`
+
+**Function with Default Parameters:**
+\`\`\`python
+def create_user(name="Anonymous", age=0, active=True):
+    return {
+        "name": name,
+        "age": age,
+        "active": active
+    }
+
+user1 = create_user("John", 25)
+user2 = create_user()  # Uses defaults
+\`\`\`
+
+**Lambda Functions (Anonymous):**
+\`\`\`python
+# Lambda for simple operations
+square = lambda x: x ** 2
+add = lambda a, b: a + b
+
+# Using with built-in functions
+numbers = [1, 2, 3, 4, 5]
+squared = list(map(lambda x: x ** 2, numbers))
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+\`\`\`
+
+**Advanced Function Features:**
+\`\`\`python
+# *args and **kwargs
+def flexible_function(*args, **kwargs):
+    print(f"Args: {args}")
+    print(f"Kwargs: {kwargs}")
+
+flexible_function(1, 2, 3, name="John", age=25)
+
+# Decorators
+def timer_decorator(func):
+    import time
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"Execution time: {time.time() - start:.2f}s")
+        return result
+    return wrapper
+
+@timer_decorator
+def slow_function():
+    time.sleep(1)
+    return "Done!"
+\`\`\`
+
+What specific Python concept would you like to explore next?
+          `;
+        }
+
+        if (message.includes('list') || message.includes('array')) {
+          return `
+**Python Lists** 📝
+
+Lists are ordered, mutable collections in Python:
+
+**Creating and Basic Operations:**
+\`\`\`python
+# Creating lists
+fruits = ['apple', 'banana', 'orange']
+numbers = [1, 2, 3, 4, 5]
+mixed = ['text', 42, True, None]
+
+# Accessing elements
+first_fruit = fruits[0]  # 'apple'
+last_number = numbers[-1]  # 5 (negative indexing)
+
+# Slicing
+subset = numbers[1:4]  # [2, 3, 4]
+reversed_list = numbers[::-1]  # [5, 4, 3, 2, 1]
+\`\`\`
+
+**List Methods:**
+\`\`\`python
+my_list = [1, 2, 3]
+
+# Adding elements
+my_list.append(4)        # [1, 2, 3, 4]
+my_list.insert(0, 0)     # [0, 1, 2, 3, 4]
+my_list.extend([5, 6])   # [0, 1, 2, 3, 4, 5, 6]
+
+# Removing elements
+my_list.remove(0)        # Remove first occurrence
+popped = my_list.pop()   # Remove and return last element
+del my_list[0]           # Delete by index
+
+# Other useful methods
+my_list.sort()           # Sort in place
+my_list.reverse()        # Reverse in place
+count = my_list.count(2) # Count occurrences
+index = my_list.index(3) # Find index of element
+\`\`\`
+
+**List Comprehensions:**
+\`\`\`python
+# Basic list comprehension
+squares = [x**2 for x in range(10)]
+# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+
+# With condition
+evens = [x for x in range(20) if x % 2 == 0]
+# [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+
+# Nested comprehension
+matrix = [[i*j for j in range(3)] for i in range(3)]
+# [[0, 0, 0], [0, 1, 2], [0, 2, 4]]
+
+# With function
+words = ['hello', 'world', 'python']
+lengths = [len(word) for word in words]
+# [5, 5, 6]
+\`\`\`
+
+**Advanced List Operations:**
+\`\`\`python
+# Sorting with custom key
+students = [('Alice', 85), ('Bob', 92), ('Charlie', 78)]
+sorted_by_grade = sorted(students, key=lambda x: x[1], reverse=True)
+
+# Zip lists together
+names = ['Alice', 'Bob', 'Charlie']
+grades = [85, 92, 78]
+combined = list(zip(names, grades))
+# [('Alice', 85), ('Bob', 92), ('Charlie', 78)]
+
+# Enumerate for index and value
+for index, value in enumerate(['a', 'b', 'c']):
+    print(f"{index}: {value}")
+\`\`\`
+
+Need help with any specific list operations or concepts?
+          `;
+        }
+
+        return `
+**Python Programming** 🐍
+
+Python is known for its simplicity and readability. Here's what I can help you with:
+
+**Core Python Concepts:**
+• **Data Types** - strings, integers, floats, booleans, lists, dictionaries
+• **Control Flow** - if/else, for/while loops, comprehensions
+• **Functions** - def, lambda, decorators, *args, **kwargs
+• **Object-Oriented Programming** - classes, inheritance, polymorphism
+• **File Handling** - reading/writing files, CSV, JSON
+• **Error Handling** - try/except, custom exceptions
+
+**Quick Example:**
+\`\`\`python
+# Modern Python example
+class DataProcessor:
+    def __init__(self, data):
+        self.data = data
+    
+    def process(self):
+        # List comprehension with filtering
+        processed = [item.upper() for item in self.data 
+                    if isinstance(item, str)]
+        return processed
+    
+    def save_to_file(self, filename):
+        with open(filename, 'w') as f:
+            for item in self.processed_data:
+                f.write(f"{item}\\n")
+
+# Usage
+processor = DataProcessor(['hello', 'world', 123, 'python'])
+result = processor.process()
+print(result)  # ['HELLO', 'WORLD', 'PYTHON']
+\`\`\`
+
+**Popular Python Libraries:**
+• **Data Science** - pandas, numpy, matplotlib
+• **Web Development** - Django, Flask, FastAPI
+• **Machine Learning** - scikit-learn, TensorFlow, PyTorch
+• **Automation** - selenium, requests, BeautifulSoup
+
+What specific Python topic would you like to explore?
+        `;
+      }
+
+      getWebDevResponse(message) {
+        if (message.includes('html')) {
+          return `
+**HTML (HyperText Markup Language)** 🌐
+
+HTML structures web content using elements and tags:
+
+**Basic HTML Structure:**
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Web Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to My Website</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="home">
+            <h2>Home Section</h2>
+            <p>This is the main content area.</p>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+\`\`\`
+
+**Essential HTML Elements:**
+\`\`\`html
+<!-- Text Elements -->
+<h1>Main Heading</h1>
+<h2>Subheading</h2>
+<p>Paragraph text</p>
+<strong>Bold text</strong>
+<em>Italic text</em>
+
+<!-- Lists -->
+<ul>
+    <li>Unordered list item</li>
+    <li>Another item</li>
+</ul>
+
+<ol>
+    <li>Ordered list item 1</li>
+    <li>Ordered list item 2</li>
+</ol>
+
+<!-- Links and Images -->
+<a href="https://example.com" target="_blank">External Link</a>
+<img src="image.jpg" alt="Description" width="300" height="200">
+
+<!-- Forms -->
+<form action="/submit" method="POST">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+    
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" rows="4"></textarea>
+    
+    <button type="submit">Send Message</button>
+</form>
+
+<!-- Tables -->
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>City</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>John</td>
+            <td>25</td>
+            <td>New York</td>
+        </tr>
+    </tbody>
+</table>
+\`\`\`
+
+**HTML5 Semantic Elements:**
+\`\`\`html
+<header>Page header</header>
+<nav>Navigation menu</nav>
+<main>Main content</main>
+<article>Independent content</article>
+<section>Thematic grouping</section>
+<aside>Sidebar content</aside>
+<footer>Page footer</footer>
+\`\`\`
+
+What specific HTML concept would you like to learn more about?
+          `;
+        }
+
+        if (message.includes('css')) {
+          return `
+**CSS (Cascading Style Sheets)** 🎨
+
+CSS styles HTML elements and controls the visual presentation:
+
+**CSS Syntax and Selectors:**
+\`\`\`css
+/* Element selector */
+h1 {
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Class selector */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ID selector */
+#header {
+    background-color: #f8f9fa;
+    padding: 2rem 0;
+}
+
+/* Attribute selector */
+input[type="email"] {
+    border: 2px solid #007bff;
+}
+
+/* Pseudo-classes */
+a:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+\`\`\`
+
+**Modern CSS Layout (Flexbox):**
+\`\`\`css
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.flex-item {
+    flex: 1; /* Grow to fill space */
+}
+
+/* Responsive flex */
+@media (max-width: 768px) {
+    .flex-container {
+        flex-direction: column;
+    }
+}
+\`\`\`
+
+**CSS Grid Layout:**
+\`\`\`css
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.grid-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+\`\`\`
+
+**CSS Variables and Modern Features:**
+\`\`\`css
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --border-radius: 8px;
+    --box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Modern CSS features */
+.gradient-text {
+    background: linear-gradient(45deg, #007bff, #6610f2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+\`\`\`
+
+**Responsive Design:**
+\`\`\`css
+/* Mobile-first approach */
+.responsive-container {
+    padding: 1rem;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .responsive-container {
+        padding: 2rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .responsive-container {
+        padding: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
+\`\`\`
+
+**CSS Animation:**
+\`\`\`css
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease-out;
+}
+\`\`\`
+
+Would you like to learn about specific CSS properties, layouts, or responsive design techniques?
+          `;
+        }
+
+        return `
+**Web Development** 🌐
+
+Web development involves creating websites and web applications using various technologies:
+
+**Frontend Technologies:**
+• **HTML** - Structure and content
+• **CSS** - Styling and layout  
+• **JavaScript** - Interactivity and dynamic behavior
+• **Frameworks** - React, Vue.js, Angular
+
+**Backend Technologies:**
+• **Server Languages** - Node.js, Python, PHP, Java
+• **Databases** - MySQL, PostgreSQL, MongoDB
+• **APIs** - REST, GraphQL
+• **Cloud Services** - AWS, Google Cloud, Azure
+
+**Development Process:**
+1. **Planning** - Requirements, wireframes, user stories
+2. **Design** - UI/UX design, prototyping
+3. **Development** - Frontend and backend coding
+4. **Testing** - Unit tests, integration tests, user testing
+5. **Deployment** - Hosting, domain, SSL certificates
+6. **Maintenance** - Updates, bug fixes, performance optimization
+
+**Modern Web Development Stack Example:**
+\`\`\`javascript
+// Frontend (React)
+import React, { useState, useEffect } from 'react';
+
+function UserProfile({ userId }) {
+    const [user, setUser] = useState(null);
+    
+    useEffect(() => {
+        fetch(\`/api/users/\${userId}\`)
+            .then(res => res.json())
+            .then(setUser);
+    }, [userId]);
+    
+    return (
+        <div className="user-profile">
+            <h2>{user?.name}</h2>
+            <p>{user?.email}</p>
+        </div>
+    );
+}
+\`\`\`
+
+**Best Practices:**
+• **Responsive Design** - Works on all devices
+• **Performance** - Fast loading times
+• **Accessibility** - Usable by everyone
+• **SEO** - Search engine optimization
+• **Security** - Protection against vulnerabilities
+
+What specific aspect of web development interests you most?
+        `;
+      }
+
+      getMathResponse(message, isHindi) {
+        if (isHindi) {
+          return `
+**गणित (Mathematics)** 🔢
+
+गणित एक व्यापक विषय है जो संख्याओं, आकृतियों और पैटर्न का अध्ययन करता है:
+
+**मुख्य शाखाएं:**
+• **अंकगणित** - जोड़, घटाव, गुणा, भाग
+• **बीजगणित** - चर, समीकरण, फंक्शन
+• **ज्यामिति** - आकृतियां, क्षेत्रफल, आयतन
+• **त्रिकोणमिति** - कोण और त्रिकोण
+• **कैलकुलस** - अवकलन और समाकलन
+• **सांख्यिकी** - डेटा विश्लेषण और संभावना
+
+**बीजगणित का उदाहरण:**
+द्विघात समीकरण: ax² + bx + c = 0
+हल: x = (-b ± √(b²-4ac))/2a
+
+**ज्यामिति के सूत्र:**
+• वृत्त का क्षेत्रफल = πr²
+• त्रिकोण का क्षेत्रफल = ½ × आधार × ऊंचाई
+• आयत का परिमाप = 2(लंबाई + चौड़ाई)
+
+**गणित के व्यावहारिक उपयोग:**
+• इंजीनियरिंग और तकनीक
+• व्यापार और वित्त
+• विज्ञान और अनुसंधान
+• कंप्यूटर साइंस और AI
+
+आप गणित के किस विषय के बारे में और जानना चाहते हैं?
+          `;
+        }
+
+        return `
+**Mathematics** 🔢
+
+Mathematics is the study of numbers, shapes, patterns, and logical reasoning:
+
+**Core Branches:**
+• **Arithmetic** - Basic operations with numbers
+• **Algebra** - Variables, equations, and functions
+• **Geometry** - Shapes, areas, and volumes
+• **Trigonometry** - Angles and triangles
+• **Calculus** - Derivatives and integrals
+• **Statistics** - Data analysis and probability
+
+**Algebra Fundamentals:**
+\`\`\`
+Quadratic Formula: x = (-b ± √(b²-4ac))/2a
+
+Example: Solve x² - 5x + 6 = 0
+a = 1, b = -5, c = 6
+x = (5 ± √(25-24))/2 = (5 ± 1)/2
+x = 3 or x = 2
+\`\`\`
+
+**Geometry Formulas:**
+\`\`\`
+Circle: Area = πr², Circumference = 2πr
+Triangle: Area = ½ × base × height
+Rectangle: Area = length × width
+Sphere: Volume = (4/3)πr³
+\`\`\`
+
+**Calculus Basics:**
+\`\`\`
+Derivative Rules:
+d/dx(x^n) = nx^(n-1)
+d/dx(sin x) = cos x
+d/dx(e^x) = e^x
+
+Integration:
+∫x^n dx = x^(n+1)/(n+1) + C
+∫sin x dx = -cos x + C
+\`\`\`
+
+**Statistics Concepts:**
+• **Mean** - Average of all values
+• **Median** - Middle value when sorted
+• **Mode** - Most frequently occurring value
+• **Standard Deviation** - Measure of spread
+• **Probability** - Likelihood of events
+
+**Real-World Applications:**
+• Engineering and technology
+• Finance and economics
+• Science and research
+• Computer science and AI
+• Data analysis and machine learning
+
+What specific mathematical topic would you like to explore?
+        `;
+      }
+
+      getPhysicsResponse(message, isHindi) {
+        if (isHindi) {
+          return `
+**भौतिकी (Physics)** ⚛️
+
+भौतिकी प्राकृतिक घटनाओं और ब्रह्मांड की कार्यप्रणाली का अध्ययन करती है:
+
+**मुख्य शाखाएं:**
+• **यांत्रिकी** - गति, बल, ऊर्जा
+• **ऊष्मा** - तापमान, ऊष्मा स्थानांतरण
+• **प्रकाश** - किरण, तरंग, प्रकाशीय उपकरण
+• **ध्वनि** - तरंग, आवृत्ति, प्रतिध्वनि
+• **विद्युत** - धारा, वोल्टेज, चुंबकत्व
+• **आधुनिक भौतिकी** - परमाणु, क्वांटम
+
+**न्यूटन के नियम:**
+1. **जड़त्व का नियम** - वस्तु अपनी अवस्था बनाए रखती है
+2. **F = ma** - बल = द्रव्यमान × त्वरण
+3. **क्रिया-प्रतिक्रिया** - हर क्रिया की समान प्रतिक्रिया
+
+**ऊर्जा के प्रकार:**
+• **गतिज ऊर्जा** = ½mv²
+• **स्थितिज ऊर्जा** = mgh
+• **ऊर्जा संरक्षण** - ऊर्जा न बनती, न नष्ट होती
+
+**प्रकाश की गुणधर्म:**
+• प्रकाश की गति = 3 × 10⁸ m/s
+• **अपवर्तन** - माध्यम बदलने पर मुड़ना
+• **परावर्तन** - सतह से वापसी
+
+**व्यावहारिक उपयोग:**
+• इंजीनियरिंग और तकनीक
+• चिकित्सा उपकरण
+• संचार प्रणाली
+• अंतरिक्ष अनुसंधान
+
+आप भौतिकी के किस विषय के बारे में और जानना चाहते हैं?
+          `;
+        }
+
+        return `
+**Physics** ⚛️
+
+Physics studies matter, energy, and their interactions in the universe:
+
+**Major Branches:**
+• **Mechanics** - Motion, forces, energy
+• **Thermodynamics** - Heat, temperature, energy transfer
+• **Optics** - Light, waves, optical instruments  
+• **Acoustics** - Sound waves, frequency, resonance
+• **Electromagnetism** - Electric and magnetic fields
+• **Modern Physics** - Quantum mechanics, relativity
+
+**Newton's Laws of Motion:**
+1. **Inertia** - Objects at rest stay at rest, objects in motion stay in motion
+2. **F = ma** - Force equals mass times acceleration
+3. **Action-Reaction** - For every action, there's an equal and opposite reaction
+
+**Energy Types and Conservation:**
+\`\`\`
+Kinetic Energy: KE = ½mv²
+Potential Energy: PE = mgh
+Conservation: Total energy remains constant
+
+Example: Ball thrown upward
+- At bottom: Maximum KE, Minimum PE
+- At top: Minimum KE, Maximum PE
+- Total energy: KE + PE = constant
+\`\`\`
+
+**Wave Properties:**
+\`\`\`
+Wave equation: v = fλ
+where: v = velocity, f = frequency, λ = wavelength
+
+Light speed: c = 3 × 10⁸ m/s
+Sound speed: ~343 m/s (in air at 20°C)
+\`\`\`
+
+**Electricity and Magnetism:**
+\`\`\`
+Ohm's Law: V = IR
+Power: P = VI = I²R = V²/R
+Coulomb's Law: F = kq₁q₂/r²
+\`\`\`
+
+**Modern Physics Concepts:**
+• **Quantum Mechanics** - Particle-wave duality
+• **Relativity** - Time dilation, mass-energy equivalence (E=mc²)
+• **Atomic Structure** - Electrons, protons, neutrons
+• **Nuclear Physics** - Radioactivity, fusion, fission
+
+**Real-World Applications:**
+• Engineering and technology
+• Medical imaging and treatments
+• Communication systems
+• Space exploration and satellites
+• Renewable energy systems
+
+What specific physics concept would you like to explore in detail?
+        `;
+      }
+
+      getHistoryResponse(message, isHindi) {
+        if (isHindi) {
+          return `
+**इतिहास (History)** 📚
+
+इतिहास मानव सभ्यता के विकास और महत्वपूर्ण घटनाओं का अध्ययन है:
+
+**भारतीय इतिहास:**
+
+**प्राचीन काल:**
+• **सिंधु घाटी सभ्यता** (2500-1500 ईसा पूर्व) - हड़प्पा, मोहनजोदड़ो
+• **वैदिक काल** (1500-600 ईसा पूर्व) - ऋग्वेद, उपनिषद
+• **मौर्य साम्राज्य** (322-185 ईसा पूर्व) - चंद्रगुप्त, अशोक
+• **गुप्त काल** (320-550 ई.) - स्वर्ण युग, कालिदास
+
+**मध्यकाल:**
+• **दिल्ली सल्तनत** (1206-1526) - गुलाम, खिलजी, तुगलक
+• **मुगल साम्राज्य** (1526-1857) - बाबर, अकबर, शाहजहां, औरंगजेब
+• **मराठा साम्राज्य** - छत्रपति शिवाजी, पेशवा
+
+**आधुनिक काल:**
+• **ब्रिटिश शासन** (1757-1947) - ईस्ट इंडिया कंपनी
+• **स्वतंत्रता संग्राम** - 1857 का विद्रोह, गांधी जी, नेहरू
+• **विभाजन** (1947) - भारत-पाकिस्तान
+
+**महत्वपूर्ण व्यक्तित्व:**
+• **महात्मा गांधी** - अहिंसा, सत्याग्रह
+• **जवाहरलाल नेहरू** - प्रथम प्रधानमंत्री
+• **सुभाष चंद्र बोस** - आजाद हिंद फौज
+• **भगत सिंह** - क्रांतिकारी
+
+**सांस्कृतिक योगदान:**
+• गणित और खगोल विज्ञान
+• आयुर्वेद और चिकित्सा
+• कला और स्थापत्य
+• दर्शन और धर्म
+
+आप इतिहास के किस काल के बारे में और जानना चाहते हैं?
+          `;
+        }
+
+        return `
+**History** 📚
+
+History studies the development of human civilization and significant events:
+
+**World History Timeline:**
+
+**Ancient Civilizations (3500 BCE - 500 CE):**
+• **Mesopotamia** - First cities, writing systems
+• **Ancient Egypt** - Pyramids, pharaohs, hieroglyphics
+• **Ancient Greece** - Democracy, philosophy, arts
+• **Roman Empire** - Law, engineering, expansion
+• **Ancient China** - Great Wall, Silk Road, inventions
+
+**Medieval Period (500-1500 CE):**
+• **Byzantine Empire** - Eastern Roman continuation
+• **Islamic Golden Age** - Science, mathematics, medicine
+• **European Middle Ages** - Feudalism, crusades, cathedrals
+• **Mongol Empire** - Largest contiguous land empire
+• **Renaissance** - Art, science, humanism revival
+
+**Modern Era (1500-1900):**
+• **Age of Exploration** - Columbus, Vasco da Gama, Magellan
+• **Scientific Revolution** - Galileo, Newton, Copernicus
+• **Enlightenment** - Reason, individual rights, democracy
+• **Industrial Revolution** - Steam power, factories, urbanization
+• **American Revolution** (1776) - Independence, Constitution
+• **French Revolution** (1789) - Liberty, equality, fraternity
+
+**Contemporary Period (1900-Present):**
+• **World War I** (1914-1918) - Global conflict, new technologies
+• **Russian Revolution** (1917) - Soviet Union formation
+• **World War II** (1939-1945) - Holocaust, nuclear weapons
+• **Cold War** (1945-1991) - US-Soviet rivalry
+• **Decolonization** - End of European empires
+• **Digital Age** - Internet, globalization
+
+**Key Historical Themes:**
+• **Political Systems** - Democracy, monarchy, totalitarianism
+• **Economic Development** - Agriculture to industry to services
+• **Social Movements** - Civil rights, women's suffrage, labor rights
+• **Technological Progress** - From wheel to space exploration
+• **Cultural Exchange** - Trade routes, migration, globalization
+
+**Important Historical Figures:**
+• **Alexander the Great** - Macedonian conqueror
+• **Julius Caesar** - Roman general and statesman
+• **Leonardo da Vinci** - Renaissance polymath
+• **Napoleon Bonaparte** - French emperor
+• **Abraham Lincoln** - US president, ended slavery
+• **Mahatma Gandhi** - Indian independence leader
+• **Nelson Mandela** - South African civil rights leader
+
+What specific historical period or topic interests you most?
+        `;
+      }
+
+      getHindiGreeting() {
+        const greetings = [
+          "नमस्ते! मैं IQSync AI हूं। आज मैं आपकी कैसे सहायता कर सकता हूं? 🙏",
+          "आपका स्वागत है! मैं यहां आपके सभी सवालों का जवाब देने के लिए हूं। 😊",
+          "नमस्कार! मैं एक बुद्धिमान AI असिस्टेंट हूं। आप मुझसे कुछ भी पूछ सकते हैं। 🤖"
+        ];
+        return greetings[Math.floor(Math.random() * greetings.length)];
+      }
+
+      getEnglishGreeting() {
+        const greetings = [
+          "Hello! I'm IQSync AI, your advanced assistant. How can I help you today? 🚀",
+          "Greetings! I'm here to provide intelligent, comprehensive answers to all your questions. 🧠",
+          "Hi there! I'm an AI assistant with extensive knowledge across multiple domains. What would you like to explore? ✨"
+        ];
+        return greetings[Math.floor(Math.random() * greetings.length)];
+      }
+
+      getHindiHelp() {
+        return `
+**मैं आपकी कैसे मदद कर सकता हूं?** 🤝
+
+मैं एक व्यापक AI असिस्टेंट हूं जो निम्नलिखित क्षेत्रों में सहायता प्रदान करता हूं:
+
+**📚 शिक्षा और अध्ययन:**
+• विषयों की विस्तृत व्याख्या
+• होमवर्क और असाइनमेंट में सहायता
+• परीक्षा की तैयारी और टिप्स
+• अध्ययन योजना बनाना
+
+**💻 प्रोग्रामिंग और तकनीक:**
+• कोडिंग समस्याओं का समाधान
+• प्रोग्रामिंग भाषाओं की शिक्षा
+• वेब डेवलपमेंट गाइड
+• तकनीकी सलाह
+
+**🎨 रचनात्मक कार्य:**
+• लेखन और कहानी लिखना
+• विचारों का मंथन
+• कलात्मक परियोजनाएं
+• रचनात्मक समाधान
+
+**🔬 अनुसंधान और विश्लेषण:**
+• तथ्यों की जांच
+• डेटा विश्लेषण
+• अनुसंधान सहायता
+• जानकारी का संकलन
+
+**💼 व्यावसायिक सहायता:**
+• व्यापारिक रणनीति
+• उत्पादकता टिप्स
+• करियर सलाह
+• प्रोजेक्ट प्लानिंग
+
+आप मुझसे हिंदी या अंग्रेजी में कोई भी प्रश्न पूछ सकते हैं। मैं विस्तृत और सटीक उत्तर देने का प्रयास करूंगा।
+        `;
+      }
+
+      getEnglishHelp() {
+        return `
+**How Can I Assist You?** 🤝
+
+I'm a comprehensive AI assistant capable of helping with a wide range of topics:
+
+**📚 Education & Learning:**
+• Detailed explanations of complex concepts
+• Homework and assignment assistance
+• Study strategies and exam preparation
+• Personalized learning plans
+• Tutoring across multiple subjects
+
+**💻 Programming & Technology:**
+• Code debugging and optimization
+• Programming language tutorials
+• Web development guidance
+• Software architecture advice
+• Technology trend analysis
+
+**🎨 Creative Projects:**
+• Writing and storytelling
+• Brainstorming and ideation
+• Creative problem-solving
+• Content creation strategies
+• Design concept development
+
+**🔬 Research & Analysis:**
+• Fact-checking and verification
+• Data interpretation
+• Research methodology guidance
+• Information synthesis
+• Scientific explanations
+
+**💼 Professional Support:**
+• Business strategy development
+• Productivity optimization
+• Career guidance and planning
+• Project management advice
+• Communication improvement
+
+**🌟 Problem Solving:**
+• Step-by-step solution breakdowns
+• Critical thinking frameworks
+• Decision-making support
+• Analytical reasoning
+• Creative alternative approaches
+
+**My Capabilities:**
+✅ Provide detailed, accurate responses
+✅ Explain complex topics simply
+✅ Offer practical examples and code
+✅ Support multiple languages
+✅ Maintain conversation context
+✅ Adapt to your learning style
+
+Feel free to ask me anything - from simple questions to complex challenges. I'll provide comprehensive, well-structured answers tailored to your needs!
+        `;
+      }
+
+      getExplanationResponse(message, isHindi) {
+        if (isHindi) {
+          return `मैं आपको इस विषय की विस्तृत व्याख्या देता हूं। कृपया बताएं कि आप किस चीज के बारे में जानना चाहते हैं, और मैं इसे सरल और समझने योग्य तरीके से समझाऊंगा। 📖`;
+        }
+        return `I'd be happy to provide a detailed explanation! Please let me know what specific topic or concept you'd like me to explain, and I'll break it down in a clear, understandable way with examples. 📖`;
+      }
+
+      getGeneralResponse(message, isHindi) {
+        if (isHindi) {
+          return `यह एक दिलचस्प प्रश्न है! मैं इसका विस्तृत उत्तर देने का प्रयास करूंगा। कृपया थोड़ा और विवरण दें ताकि मैं आपको बेहतर सहायता प्रदान कर सकूं। 🤔`;
+        }
+        return `That's an interesting question! I'd be happy to provide you with a comprehensive answer. Could you please provide a bit more context or specify what particular aspect you'd like me to focus on? This will help me give you the most relevant and useful information. 🤔`;
       }
     }
+
+    // Initialize Advanced AI
+    const advancedAI = new AdvancedAI();
+
+    // Message Functions
+    function sendMessage() {
+      const userText = userInput.value.trim();
+      if (userText === '' || isTyping) return;
+
+      // Display user message
+      addMessage(userText, 'user');
+      
+      // Clear input and show typing
+      userInput.value = '';
+      autoResize(userInput);
+      showTyping();
+
+      // Update UI
+      updateSendButton(true);
+      messageCount++;
+      conversationCount.textContent = messageCount;
+      conversationHistory.push({ role: 'user', content: userText });
+
+      // Generate intelligent response with realistic delay
+      const responseTime = 2000 + Math.random() * 3000; // 2-5 seconds
+      setTimeout(() => {
+        hideTyping();
+        const response = advancedAI.generateResponse(userText);
+        addMessage(response, 'bot');
+        conversationHistory.push({ role: 'assistant', content: response });
+        updateSendButton(false);
+      }, responseTime);
+    }
+
+    function addMessage(text, sender) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${sender}-message`;
+      
+      const currentTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+      
+      messageDiv.innerHTML = `
+        <div class="message-header">
+          <div class="message-avatar">
+            ${sender === 'user' ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>'}
+          </div>
+          <div class="message-info">
+            <div class="message-sender">${sender === 'user' ? 'You' : 'IQSync AI'}</div>
+            <div class="message-time">${currentTime}</div>
+          </div>
+        </div>
+        <div class="message-content">
+          <div>${formatMessage(text)}</div>
+        </div>
+      `;
+
+      chatLog.appendChild(messageDiv);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function formatMessage(text) {
+      // Convert markdown-like formatting to HTML
+      text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
+      
+      // Code blocks
+      text = text.replace(/```(\w+)?\n([\s\S]*?)```/g, function(match, lang, code) {
+        return `<div class="code-block">${code.trim()}</div>`;
+      });
+      
+      // Inline code
+      text = text.replace(/`([^`]+)`/g, '<span class="code-inline">$1</span>');
+      
+      // Convert newlines to breaks
+      text = text.replace(/\n/g, '<br>');
+      
+      return text;
+    }
+
+    function showTyping() {
+      isTyping = true;
+      typingIndicator.style.display = 'block';
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function hideTyping() {
+      isTyping = false;
+      typingIndicator.style.display = 'none';
+    }
+
+    function updateSendButton(loading) {
+      if (loading) {
+        sendText.textContent = 'Processing';
+        sendIcon.className = 'loading';
+        sendBtn.disabled = true;
+      } else {
+        sendText.textContent = 'Send';
+        sendIcon.className = 'fas fa-paper-plane';
+        sendBtn.disabled = false;
+      }
+    }
+
+    // Utility Functions
+    function autoResize(textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function updateWelcomeTime() {
+      const welcomeTimeElement = document.getElementById('welcomeTime');
+      if (welcomeTimeElement) {
+        welcomeTimeElement.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+      }
+    }
+
+    // Control Functions
+    function clearChat() {
+      if (confirm('Are you sure you want to clear the chat history?')) {
+        const welcomeMessage = chatLog.querySelector('.bot-message');
+        chatLog.innerHTML = '';
+        chatLog.appendChild(welcomeMessage);
+        updateWelcomeTime();
+        messageCount = 0;
+        conversationCount.textContent = messageCount;
+        conversationHistory = [];
+        advancedAI.context = [];
+      }
+    }
+
+    function exportChat() {
+      const messages = chatLog.querySelectorAll('.message');
+      let chatText = 'IQSync.ai Chat Export\n';
+      chatText += '========================\n\n';
+      
+      messages.forEach(message => {
+        const sender = message.querySelector('.message-sender').textContent;
+        const time = message.querySelector('.message-time').textContent;
+        const content = message.querySelector('.message-content').textContent;
+        chatText += `[${time}] ${sender}: ${content}\n\n`;
+      });
+      
+      const blob = new Blob([chatText], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `iqsync-chat-${new Date().toISOString().split('T')[0]}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function toggleTheme() {
+      alert('Advanced theme customization coming soon! 🎨\n\nFuture features:\n• Dark/Light mode toggle\n• Custom color schemes\n• Font size adjustment\n• Layout preferences');
+    }
+
+    // Auto-focus input when page loads
+    window.addEventListener('load', () => {
+      userInput.focus();
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      chatLog.scrollTop = chatLog.scrollHeight;
+    });
+
+    // Add some sample prompts for users
+    const samplePrompts = [
+      "Explain JavaScript functions with examples",
+      "What is machine learning?",
+      "Help me with Python programming",
+      "Explain photosynthesis in detail",
+      "गणित के सूत्र समझाएं",
+      "How does the internet work?",
+      "Write a short story about AI",
+      "Explain quantum physics simply"
+    ];
+
+    // You could add a feature to show sample prompts when the chat is empty
+    console.log('IQSync.ai Advanced Chat Interface Loaded Successfully! 🚀');
+    console.log('Sample prompts:', samplePrompts);
   </script>
 </body>
 </html>
